@@ -1,0 +1,6 @@
+{
+  "name": "HP Pressure Washing",
+  "description": "Professionele oprit- en terrasreiniging door Hugo Pieters in Groningen en Drenthe",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

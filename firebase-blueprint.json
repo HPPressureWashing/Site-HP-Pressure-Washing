@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Represents a request for a quote submitted by a lead.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "service": { "type": "string" },
+        "area": { "type": "string" },
+        "notes": { "type": "string" },
+        "sizeM2": { "type": "number" },
+        "estimatedPrice": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": {
+          "type": "string",
+          "enum": ["nieuw", "contact_opgenomen", "ingepland", "afgerond", "gearchiveerd"]
+        }
+      },
+      "required": ["id", "name", "phone", "service", "area", "createdAt", "status"]
+    },
+    "UserReview": {
+      "title": "UserReview",
+      "description": "A review submitted by a client.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "service": { "type": "string" },
+        "city": { "type": "string" },
+        "date": { "type": "string" },
+        "isVerified": { "type": "boolean" }
+      },
+      "required": ["id", "name", "rating", "comment", "service", "city", "date", "isVerified"]
+    },
+    "FinancialTransaction": {
+      "title": "FinancialTransaction",
+      "description": "An income or expense transaction for bookkeeping.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"]
+        },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "quoteId": { "type": "string" }
+      },
+      "required": ["id", "date", "type", "amount", "category", "description"]
+    }
+  },
+  "firestore": {
+    "/quotes/{quoteId}": {
+      "schema": "QuoteRequest",
+      "description": "Collection of incoming quote requests."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "UserReview",
+      "description": "Collection of customer reviews."
+    },
+    "/financials/{transactionId}": {
+      "schema": "FinancialTransaction",
+      "description": "Collection of financial income/expense items."
+    }
+  }
+}
